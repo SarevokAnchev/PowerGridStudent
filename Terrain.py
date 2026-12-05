@@ -7,6 +7,14 @@ class Case(Enum):
     CLIENT = 2
     ENTREE = 4
 
+# Caractère associé à chaque type de case (chargement et affichage)
+SYMBOLES = {
+    Case.OBSTACLE: "X",
+    Case.CLIENT: "C",
+    Case.VIDE: "~",
+    Case.ENTREE: "E",
+}
+
 class Terrain:
     def __init__(self):
         self.largeur = 0
@@ -18,14 +26,13 @@ class Terrain:
         with open(fichier, "r") as f:
             ligne_max = 0
             for ligne in f:
-                ligne = list(ligne)[:-1]
+                # On retire uniquement le saut de ligne (absent sur la dernière ligne)
+                ligne = ligne.rstrip("\r\n")
                 ligne_cases = []
                 n = 0
                 for c in ligne:
                     n += 1
-                    if c == " ":
-                        ligne_cases.append(Case.OBSTACLE)
-                    elif c == "C":
+                    if c == "C":
                         ligne_cases.append(Case.CLIENT)
                     elif c == "~":
                         ligne_cases.append(Case.VIDE)
@@ -54,21 +61,13 @@ class Terrain:
         return clients
 
     def get_entree(self) -> tuple[int, int]:
-        # TODO
-        return None
+        """Renvoie les coordonnées (ligne, colonne) de l'entrée, ou (-1, -1) si absente."""
+        for i, l in enumerate(self.cases):
+            for j, c in enumerate(l):
+                if c == Case.ENTREE:
+                    return (i, j)
+        return (-1, -1)
 
     def afficher(self):
         for l in self.cases:
-            for c in l:
-                if c == Case.OBSTACLE:
-                    print("X", end="")
-                if c == Case.CLIENT:
-                    print("C", end="")
-                if c == Case.VIDE:
-                    print("~", end="")
-                if c == Case.ENTREE:
-                    print("E", end="")
-                else:
-                    print(" ", end="")
-            print()
-
+            print("".join(SYMBOLES[c] for c in l))
