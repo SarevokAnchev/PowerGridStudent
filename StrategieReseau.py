@@ -91,11 +91,29 @@ class StrategieReseauManuelle(StrategieReseau):
 
             #Définir le nœud d'entrée
             elif choix == "3":
-                return
+                nid = self._saisir_entier("Clé du nœud d'entrée : ")
+                if nid is None or nid not in reseau.noeuds:
+                    print("Erreur : ce nœud n'existe pas.")
+                    continue
+                reseau.definir_entree(nid)
 
             #Supprimer un nœud / un arc
             elif choix == "4":
-                return
+                type_suppr = input("Supprimer un (n)œud ou un (a)rc ? : ").strip().lower()
+                if type_suppr == "n":
+                    nid = self._saisir_entier("Clé du nœud à supprimer : ")
+                    if nid in reseau.noeuds:
+                        del reseau.noeuds[nid]
+                        reseau.arcs = [arc for arc in reseau.arcs if nid not in arc]
+                        if reseau.noeud_entree == nid:
+                            reseau.definir_entree(-1)
+                elif type_suppr == "a":
+                    n1 = self._saisir_entier("Premier nœud de l'arc : ")
+                    n2 = self._saisir_entier("Second nœud de l'arc : ")
+                    if n1 is not None and n2 is not None:
+                        arc = (min(n1, n2), max(n1, n2))
+                        if arc in reseau.arcs:
+                            reseau.arcs.remove(arc)
 
             #Terminer
             elif choix == "0":
@@ -111,7 +129,7 @@ class StrategieReseauManuelle(StrategieReseau):
         # Donc pas besoin de vérifier noeud et distribution ici
 
 
-        return -1, {}, []
+        return reseau.noeud_entree, reseau.noeuds, reseau.arcs
 
 class StrategieReseauAuto(StrategieReseau):
     def configurer(self, t: Terrain) -> tuple[int, dict[int, tuple[int, int]], list[tuple[int, int]]]:
