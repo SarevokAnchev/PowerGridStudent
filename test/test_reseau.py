@@ -9,29 +9,40 @@ class TestReseau(unittest.TestCase):
 
     def test_definition_entree(self):
         r = Reseau()
-            r.noeuds[0] = (0, 0)
-            r.noeuds[1] = (1, 0)
-        
-            r.definir_entree(1)
-            self.assertEqual(r.noeud_entree, 1)
-        
-            r.definir_entree(5)
-            self.assertEqual(r.noeud_entree, -1)
-        
+        r.noeuds[0] = (0, 0)
+        r.noeuds[1] = (1, 0)
+
+        r.definir_entree(1)
+        self.assertEqual(r.noeud_entree, 1)
+
+        r.definir_entree(5)
+        self.assertEqual(r.noeud_entree, -1)
 
     def test_ajout_noeud(self):
         r = Reseau()
-        
+
         r.ajouter_noeud(0, (0, 0))
         r.ajouter_noeud(1, (2, 3))
         self.assertEqual(r.noeuds, {0: (0, 0), 1: (2, 3)})
-        
+
         r.ajouter_noeud(-1, (4, 4))
         self.assertNotIn(-1, r.noeuds)
         self.assertEqual(len(r.noeuds), 2)
-        
+
     def test_ajout_arc(self):
-        
+        r = Reseau()
+        r.ajouter_noeud(0, (0, 0))
+        r.ajouter_noeud(1, (0, 1))
+
+        r.ajouter_arc(1, 0)
+        self.assertEqual(r.arcs, [(0, 1)])
+
+        r.ajouter_arc(0, 1)
+        self.assertEqual(len(r.arcs), 1)
+
+        r.ajouter_arc(0, 7)
+        self.assertEqual(len(r.arcs), 1)
+
     def test_validation_correcte(self):
         r = Reseau()
         r.noeuds[0] = (0, 0)
