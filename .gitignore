@@ -3,3 +3,4 @@ __pycache__/
 test/__pycache__/
 test-reports/
 
+pylint-report.txt
